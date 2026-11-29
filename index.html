@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Geonu Office">
+<title>Geonu Office · 바나나 본부</title>
+<style>
+  :root{
+    --cream:#f6f1e8;
+    --cream-2:#fbf7f0;
+    --card:#fffdf9;
+    --line:#e9e0d2;
+    --ink:#1f1c18;
+    --ink-2:#5d564c;
+    --ink-3:#8c8378;
+    --blue:#5b6ef5;
+    --blue-soft:#eef0ff;
+    --green:#2f9e6b;
+    --green-soft:#e8f6ee;
+    --red:#e0533f;
+    --red-soft:#fdeeea;
+    --amber:#c98a26;
+    --amber-soft:#fdf3e2;
+    --violet:#7b5bd6;
+    --violet-soft:#f2edfd;
+    --shadow:0 10px 30px rgba(84,66,38,.08), 0 2px 6px rgba(84,66,38,.05);
+    --shadow-sm:0 4px 14px rgba(84,66,38,.07);
+    --r-xl:26px;
+    --r-lg:20px;
+    --r-md:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 60% at 90% 0%, #fdf4e4 0%, rgba(253,244,228,0) 60%),
+      radial-gradient(90% 50% at 0% 10%, #f2f4ff 0%, rgba(242,244,255,0) 55%),
+      var(--cream);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  .app{max-width:480px;margin:0 auto;padding:22px 16px 40px}
+
+  /* ---------- header ---------- */
+  .header{
+    display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo brand snap" "tag tag tag";
+    align-items:center;column-gap:12px;row-gap:5px;margin-bottom:16px;
+  }
+  .logo{grid-area:logo}
+  .brand{grid-area:brand}
+  .snap{grid-area:snap}
+  .tagline{grid-area:tag;margin:0 0 0 64px;font-size:12.5px;color:var(--ink-3);font-weight:600;line-height:1.3}
+  .logo{
+    width:52px;height:52px;border-radius:17px;flex:0 0 auto;
+    background:linear-gradient(160deg,#6d7dff,#4a5be8);
+    color:#fff;font-weight:800;font-size:21px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 18px rgba(74,91,232,.32);
+    letter-spacing:-.04em;
+  }
+  .brand{min-width:0;padding-top:1px}
+  .brand h1{font-size:21px;line-height:1.15;margin:0;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .snap{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#f3ece0;border:1px solid #e6dccc;color:var(--ink-2);
+    font-size:10px;font-weight:800;letter-spacing:.06em;
+    padding:7px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .snap i{width:6px;height:6px;border-radius:50%;background:var(--amber);display:block}
+
+  /* ---------- tabs ---------- */
+  .tabs{
+    display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(var(--cream) 78%, rgba(246,241,232,0));
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    background:#fffdf9;border:1px solid var(--line);color:var(--ink);
+    font-size:13px;font-weight:700;padding:9px 13px;border-radius:999px;
+    cursor:pointer;transition:transform .12s ease, background .15s ease;
+    box-shadow:0 2px 6px rgba(84,66,38,.05);font-family:inherit;
+  }
+  .tab:active{transform:scale(.97)}
+  .tab[aria-selected="true"]{background:#1c1a17;border-color:#1c1a17;color:#fff;box-shadow:0 8px 18px rgba(28,26,23,.18)}
+  .tab .ti{font-size:14px;line-height:1}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);
+    padding:18px;box-shadow:var(--shadow);margin-bottom:14px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--ink-3);
+    text-transform:uppercase;margin:0 0 12px;
+  }
+  .eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--amber);display:block}
+  .hero{
+    background:
+      radial-gradient(90% 80% at 100% 0%, #fdf1d8 0%, rgba(253,241,216,0) 62%),
+      radial-gradient(80% 70% at 0% 100%, #eef1ff 0%, rgba(238,241,255,0) 60%),
+      #fffdf8;
+    border-radius:var(--r-xl);border:1px solid #ece2d3;box-shadow:var(--shadow);
+    padding:22px 18px 20px;margin-bottom:14px;
+  }
+  .hero h2{font-size:24px;line-height:1.32;margin:0 0 10px;font-weight:800;letter-spacing:-.045em}
+  .hero h2 mark{background:linear-gradient(transparent 58%, #fbe2b4 58%);color:inherit;padding:0 2px}
+  .hero p.sub{margin:0 0 16px;font-size:13px;color:var(--ink-2);line-height:1.55;font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#fffdf9;border:1px solid var(--line);border-radius:999px;
+    padding:7px 11px;font-size:12px;font-weight:700;color:var(--ink);
+    box-shadow:0 2px 5px rgba(84,66,38,.05);white-space:nowrap;
+  }
+  .chip i{width:6px;height:6px;border-radius:50%;display:block;background:var(--ink-3)}
+  .chip.g i{background:var(--green)} .chip.b i{background:var(--blue)}
+  .chip.r i{background:var(--red)} .chip.a i{background:var(--amber)}
+
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .card-head .eyebrow{margin:0}
+  .card-head .hint{font-size:11px;color:var(--ink-3);font-weight:600;white-space:nowrap}
+
+  /* ---------- office map ---------- */
+  .map-wrap{
+    position:relative;border-radius:var(--r-lg);overflow:hidden;
+    border:1px solid #ece2d3;background:#f7efe2;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);
+  }
+  .map-wrap img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+  .pin{
+    position:absolute;transform:translate(-50%,-50%);
+    display:inline-flex;align-items:center;gap:6px;
+    background:#fffefb;border:1px solid #e8dfd0;border-radius:999px;
+    padding:7px 11px;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--ink);
+    box-shadow:0 6px 16px rgba(74,52,20,.18);cursor:pointer;
+    transition:transform .14s ease, box-shadow .14s ease;white-space:nowrap;
+  }
+  .pin:active{transform:translate(-50%,-50%) scale(.94)}
+  .pin:hover{box-shadow:0 9px 22px rgba(74,52,20,.24)}
+  .pin .pi{font-size:13px;line-height:1}
+  .pin .dot{
+    position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;
+    background:var(--red);border:2px solid #fffefb;
+  }
+  .pin.p1{left:23%;top:19%}      /* 타로여우 */
+  .pin.p2{left:74%;top:16%}      /* 채용실 */
+  .pin.p3{left:80%;top:56%}      /* 유튜브 */
+  .pin.p4{left:16%;top:57%}      /* 일정 */
+  .pin.p5{left:47%;top:88%}      /* 메모·재무 */
+  .map-note{
+    margin:10px 2px 0;font-size:11.5px;color:var(--ink-3);font-weight:600;text-align:center;
+  }
+
+  /* ---------- lists ---------- */
+  .list{display:flex;flex-direction:column;gap:8px}
+  .row{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 13px;border:1px solid var(--line);border-radius:var(--r-md);
+    background:#fffdf9;
+  }
+  .row .date{
+    flex:0 0 auto;min-width:52px;text-align:center;
+    font-size:11px;font-weight:800;color:var(--ink-2);line-height:1.25;
+  }
+  .row .date b{display:block;font-size:15px;color:var(--ink);letter-spacing:-.02em}
+  .row .body{flex:1 1 auto;min-width:0}
+  .row .body strong{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .row .body span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:3px;font-weight:600;line-height:1.4}
+  .due{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px;
+    background:var(--cream);color:var(--ink-2);letter-spacing:.02em;
+  }
+  .due.hot{background:var(--red-soft);color:var(--red)}
+  .due.soon{background:var(--amber-soft);color:var(--amber)}
+  .due.ok{background:var(--green-soft);color:var(--green)}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+  .stat{
+    background:#fffdf9;border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:14px 13px;box-shadow:var(--shadow-sm);
+  }
+  .stat span{display:block;font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:6px}
+  .stat b{display:block;font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+  .stat small{display:block;margin-top:5px;font-size:10.5px;color:var(--ink-3);font-weight:600}
+
+  /* ---------- price ---------- */
+  .price{display:flex;flex-direction:column;gap:6px}
+  .price .pr{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 12px;border-radius:12px;background:#fdfaf4;border:1px solid #f0e7d8;
+  }
+  .price .pr .nm{font-size:12.5px;font-weight:700}
+  .price .pr .nm em{font-style:normal;display:block;font-size:10.5px;color:var(--ink-3);font-weight:600;margin-top:2px}
+  .price .pr .amt{font-size:14px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .price .pr.hot{background:linear-gradient(100deg,#f3f5ff,#fdfaf6);border-color:#e2e6ff}
+  .price .pr.hot .amt{color:var(--blue)}
+
+  /* ---------- timeline ---------- */
+  .tl{position:relative;padding-left:20px;margin:0;list-style:none}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:8px;width:2px;background:#efe6d7;border-radius:2px}
+  .tl li{position:relative;padding:0 0 14px}
+  .tl li:last-child{padding-bottom:0}
+  .tl li::before{
+    content:"";position:absolute;left:-19px;top:5px;width:10px;height:10px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--amber);
+  }
+  .tl li.done::before{background:var(--green);border-color:var(--green)}
+  .tl li.now::before{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 4px rgba(91,110,245,.14)}
+  .tl .t{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.01em}
+  .tl .d{font-size:12.5px;font-weight:700;margin-top:3px;line-height:1.4}
+  .tl .n{font-size:11px;color:var(--ink-3);font-weight:600;margin-top:2px;line-height:1.45}
+
+  /* ---------- checklist ---------- */
+  .check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .check li{
+    display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;
+    background:#fdfaf4;border:1px solid #f0e7d8;cursor:pointer;
+  }
+  .check input{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;
+    width:19px;height:19px;border-radius:6px;border:2px solid #d9cdb9;background:#fff;
+    margin:1px 0 0;position:relative;cursor:pointer;
+  }
+  .check input:checked{background:var(--blue);border-color:var(--blue)}
+  .check input:checked::after{
+    content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+  }
+  .check .ct{font-size:12.5px;font-weight:700;line-height:1.45}
+  .check .ct small{display:block;font-size:10.5px;color:var(--ink-3);font-weight:600;margin-top:3px}
+  .check input:checked + .ct{text-decoration:line-through;color:var(--ink-3)}
+
+  /* ---------- misc ---------- */
+  .sec-title{display:flex;align-items:center;justify-content:space-between;margin:18px 4px 9px}
+  .sec-title h3{font-size:13.5px;margin:0;font-weight:800;letter-spacing:-.02em}
+  .sec-title span{font-size:10.5px;color:var(--ink-3);font-weight:700}
+  .note{
+    display:flex;gap:10px;padding:13px 14px;border-radius:var(--r-md);
+    background:var(--blue-soft);border:1px solid #e2e6ff;font-size:11.5px;
+    color:#3c479c;font-weight:600;line-height:1.55;
+  }
+  .note .ni{font-size:14px;line-height:1.2}
+  .pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .mini{background:var(--cream-2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:800;color:var(--ink-2)}
+  .mini.b{background:var(--blue-soft);border-color:#e2e6ff;color:#4652b8}
+  .mini.g{background:var(--green-soft);border-color:#d6ecdf;color:#22794f}
+  .mini.r{background:var(--red-soft);border-color:#f8ddd7;color:#b8402e}
+  .mini.a{background:var(--amber-soft);border-color:#f3e3c7;color:#906017}
+  .mini.v{background:var(--violet-soft);border-color:#e7dcfb;color:#5f43b0}
+
+  .big-card{
+    background:linear-gradient(150deg,#2a2536,#1d1a24 55%,#211c2b);
+    border:1px solid #35303f;border-radius:var(--r-xl);padding:18px;color:#f2ecff;
+    box-shadow:0 14px 30px rgba(30,25,40,.22);margin-bottom:14px;
+  }
+  .big-card .eyebrow{color:#a99cc9}
+  .big-card .eyebrow::before{background:#c9a54a}
+  .big-card h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.035em;color:#fff}
+  .big-card p{margin:0 0 14px;font-size:12px;color:#bdb2d2;font-weight:600;line-height:1.55}
+  .big-card .kv{display:flex;flex-wrap:wrap;gap:6px}
+  .big-card .kv span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 10px;font-size:10.5px;font-weight:800;color:#efe8ff}
+  .big-card .kv span.hi{background:rgba(201,165,74,.18);border-color:rgba(201,165,74,.45);color:#f0d79a}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .budget{
+    background:#fdfaf4;border:1px solid #f0e7d8;border-radius:var(--r-md);padding:13px;
+  }
+  .budget span{font-size:11px;font-weight:700;color:var(--ink-3);display:block}
+  .budget b{font-size:17px;font-weight:800;display:block;margin-top:5px;letter-spacing:-.03em}
+  .budget em{display:block;margin-top:4px;font-style:normal;font-size:10.5px;color:var(--ink-3);font-weight:600;line-height:1.4}
+
+  footer{text-align:center;font-size:10.5px;color:var(--ink-3);font-weight:600;padding:10px 0 0;line-height:1.7}
+  .fade{animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel{display:none}
+  .panel.active{display:block}
+
+  @media (max-width:360px){
+    .brand h1{font-size:19px}
+    .hero h2{font-size:21px}
+    .pin{font-size:10.5px;padding:6px 9px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="logo">바</div>
+    <div class="brand">
+      <h1>Geonu Office</h1>
+    </div>
+    <div class="snap"><i></i>SNAPSHOT · 11.29</div>
+    <p class="tagline">바나나 본부 · 5개 파트 가동 중</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="파트 선택">
+    <button class="tab" role="tab" aria-selected="true" data-tab="office"><span class="ti">🏢</span>오피스</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="tarot"><span class="ti">🔮</span>타로여우</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="hire"><span class="ti">🏥</span>채용실</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="youtube"><span class="ti">🎬</span>유튜브·일정</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="memo"><span class="ti">📝</span>메모·재무</button>
+  </nav>
+
+  <!-- ================= 오피스 ================= -->
+  <section class="panel active" id="panel-office" role="tabpanel" aria-label="오피스">
+    <div class="hero">
+      <div class="eyebrow">Workspace</div>
+      <h2>건우님, 오늘 챙길 <mark>5개 파트</mark>가<br>준비돼 있어요</h2>
+      <p class="sub">지도 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
+      <div class="chips">
+        <span class="chip g"><i></i>가동 5파트</span>
+        <span class="chip r"><i></i>D-2 녹색병원</span>
+        <span class="chip b"><i></i>팔로워 201</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="eyebrow">Office Map · 5 Rooms</div>
+        <div class="hint">핀을 눌러 이동</div>
+      </div>
+      <div class="map-wrap">
+        <img src="./office-map.png" alt="따뜻한 아이보리 톤의 미니어처 오피스. 책상 앞에 파란 캐릭터가 앉아 모니터를 보고 있고, 타로 카드와 노트북, 스탠드 조명, 화분, 보드와 서류함이 놓여 있다.">
+        <button class="pin p1" data-go="tarot" aria-label="타로여우 파트 열기"><span class="pi">🔮</span>타로여우<span class="dot"></span></button>
+        <button class="pin p2" data-go="hire" aria-label="채용실 파트 열기"><span class="pi">🏥</span>채용실<span class="dot"></span></button>
+        <button class="pin p3" data-go="youtube" aria-label="유튜브 파트 열기"><span class="pi">🎬</span>유튜브<span class="dot"></span></button>
+        <button class="pin p4" data-go="youtube" aria-label="일정 파트 열기"><span class="pi">📅</span>일정</button>
+        <button class="pin p5" data-go="memo" aria-label="메모·재무 파트 열기"><span class="pi">📝</span>메모·재무</button>
+      </div>
+      <p class="map-note">카드가 타로여우, 서류함이 채용실이야.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="eyebrow">이번 주 마감 · 주요 일정</div>
+        <div class="hint">11.29 기준</div>
+      </div>
+      <div class="list">
+        <div class="row">
+          <div class="date">12.01<b>화</b></div>
+          <div class="body"><strong>녹색병원 2027 신규간호사 접수 시작</strong><span>이메일 접수 · 12.07 17:00 마감</span></div>
+          <div class="due hot">D-2</div>
+        </div>
+        <div class="row">
+          <div class="date">12.06<b>일</b></div>
+          <div class="body"><strong>타로여우 유튜브 독립 채널 시작</strong><span>09:00 전환 예약 · 월·수·금 밤 8시 루틴</span></div>
+          <div class="due soon">D-7</div>
+        </div>
+        <div class="row">
+          <div class="date">12.07<b>월</b></div>
+          <div class="body"><strong>한솔병원 내시경실 접수 마감</strong><span>17:00까지 · 신입 가능 정규직</span></div>
+          <div class="due soon">D-8</div>
+        </div>
+        <div class="row">
+          <div class="date">12.09<b>~10</b></div>
+          <div class="body"><strong>주요 일정 (2일)</strong><span>전날·당일 아침 알림 등록됨</span></div>
+          <div class="due">D-10</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 타로여우 ================= -->
+  <section class="panel" id="panel-tarot" role="tabpanel" aria-label="타로여우">
+    <div class="hero">
+      <div class="eyebrow">Tarot Fox · @tarotyeou</div>
+      <h2>재회·속마음 상담,<br><mark>12월까지</mark> 집중</h2>
+      <p class="sub">10년차 톤으로 재회·연락운·속마음만. 게시 전 승인은 건우님이 쥐고 있어요.</p>
+      <div class="chips">
+        <span class="chip b"><i></i>팔로워 201</span>
+        <span class="chip g"><i></i>순증 +165</span>
+        <span class="chip a"><i></i>10분 DM 1.5만</span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>30일 조회</span><b>80,577</b><small>최근 30일 합계</small></div>
+      <div class="stat"><span>30일 반응</span><b>2,170</b><small>좋아요·답글·공유</small></div>
+      <div class="stat"><span>링크 클릭</span><b>30</b><small>litt.ly 유입</small></div>
+      <div class="stat"><span>팔로워</span><b>201</b><small>11.29 스냅샷</small></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="eyebrow">가격표</div><div class="hint">톡·전화 동일가</div></div>
+      <div class="price">
+        <div class="pr hot"><div class="nm">10분 DM<em>자유질문 · 핵심 1~2개</em></div><div class="amt">1.5만</div></div>
+        <div class="pr"><div class="nm">20분<em>전화 상담 기본</em></div><div class="amt">2.5만</div></div>
+        <div class="pr"><div class="nm">30분</div><div class="amt">4.5만</div></div>
+        <div class="pr"><div class="nm">60분<em>심층</em></div><div class="amt">7만</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="eyebrow">오늘 스레드 루틴</div><div class="hint">승인 후 게시</div></div>
+      <ul class="tl">
+        <li class="done"><div class="t">17:00</div><div class="d">재회·연애 희망 글 10건 댓글 초안</div><div class="n">10년차 경력 + 끌어당김, '나' 직접 지칭 없이</div></li>
+        <li class="done"><div class="t">17:30</div><div class="d">퇴근길 응원글</div><div class="n">카드 이미지와 함께 · 유료 유도 없음</div></li>
+        <li class="now"><div class="t">20:00</div><div class="d">저녁 글감 2건</div><div class="n">DM 유도 1 + 심야 끌림 1 · 피크 20~24시</div></li>
+        <li><div class="t">21:00</div><div class="d">재회·연애 댓글 10건 초안</div><div class="n">일요일 21:00은 주간 팩</div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="eyebrow">체크리스트</div><div class="hint">탭하면 체크</div></div>
+      <ul class="check">
+        <li><input type="checkbox" id="c1"><label class="ct" for="c1">프로필·고정글 정비 방향 정하기<small>① '12월' 문구만 추가 ② 새 고정글 2편 ③ 유지 — 셋 중 하나</small></label></li>
+        <li><input type="checkbox" id="c2"><label class="ct" for="c2">mi_hyeon80 DM 마무리<small>긴 사연에 유료 안내까지 읽고 답장 대기 중</small></label></li>
+        <li><input type="checkbox" id="c3"><label class="ct" for="c3">숨고 포트폴리오·리뷰 3개 채우기<small>완성도 70% · 12.17 행사 견적은 직접 결정</small></label></li>
+        <li><input type="checkbox" id="c4"><label class="ct" for="c4">크몽 심사 결과 확인<small>#868284 · 승인 대기</small></label></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 채용실 ================= -->
+  <section class="panel" id="panel-hire" role="tabpanel" aria-label="채용실">
+    <div class="hero">
+      <div class="eyebrow">Hiring Room</div>
+      <h2>희망 부서는<br><mark>내시경실</mark></h2>
+      <p class="sub">이번 주는 녹색병원 접수가 핵심. 자소서·이력서는 이미 PDF로 준비돼 있어요.</p>
+      <div class="chips">
+        <span class="chip r"><i></i>D-2 녹색병원</span>
+        <span class="chip a"><i></i>D-8 한솔병원</span>
+        <span class="chip g"><i></i>서류 준비 완료</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="eyebrow">지원 현황</div><div class="hint">마감 임박 순</div></div>
+      <div class="list">
+        <div class="row">
+          <div class="date">12.01<b>화</b></div>
+          <div class="body"><strong>녹색병원 · 2027 신규간호사</strong><span>접수 12.01~12.07 17:00 · 이메일 · 초봉 4,500만+수당 · 토익 무관</span></div>
+          <div class="due hot">D-2</div>
+        </div>
+        <div class="row">
+          <div class="date">12.07<b>월</b></div>
+          <div class="body"><strong>한솔병원 · 내시경실</strong><span>17:00 마감 · 신입 가능 · 정규직(12개월 후 전환)</span></div>
+          <div class="due soon">D-8</div>
+        </div>
+        <div class="row">
+          <div class="date">상시<b>채용</b></div>
+          <div class="body"><strong>서울성심병원 · 정형외과 병동</strong><span>3교대 · 기졸업자 신입 가능 · 토익 무관 · 연봉 4,350~5,000만</span></div>
+          <div class="due ok">상시</div>
+        </div>
+        <div class="row">
+          <div class="date">준비<b>완료</b></div>
+          <div class="body"><strong>중앙대학교의료원 서울병원</strong><span>신규간호사 공채 · 자소서 9문항 600자 PDF 완료</span></div>
+          <div class="due ok">완료</div>
+        </div>
+        <div class="row">
+          <div class="date">준비<b>완료</b></div>
+          <div class="body"><strong>민병원</strong><span>자소서·이력서 PDF 준비 완료 · 제출만 남음</span></div>
+          <div class="due ok">완료</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="eyebrow">다음 할 일</div><div class="hint">순서대로</div></div>
+      <ul class="check">
+        <li><input type="checkbox" id="h1"><label class="ct" for="h1">녹색병원 제출 서류 묶음 확인<small>이메일 접수 · 12.01 09:00 알림, 12.07 10:00 알림 등록됨</small></label></li>
+        <li><input type="checkbox" id="h2"><label class="ct" for="h2">한솔병원 내시경실 자소서 마감 전 제출<small>12.07 17:00 이전</small></label></li>
+        <li><input type="checkbox" id="h3"><label class="ct" for="h3">중앙대병원·민병원 제출 여부 확정<small>PDF는 준비 완료 상태</small></label></li>
+      </ul>
+    </div>
+
+    <div class="note"><span class="ni">🧭</span><span>면접 답변은 늘 실무 감각 중심 — 내시경실 지원동기, 환자 눈높이 맞춤, 간호의 본질. 지난 면접에서 통했던 축이야.</span></div>
+  </section>
+
+  <!-- ================= 유튜브·일정 ================= -->
+  <section class="panel" id="panel-youtube" role="tabpanel" aria-label="유튜브와 일정">
+    <div class="big-card">
+      <div class="eyebrow">YouTube · Tarot Fox</div>
+      <h3>타로여우 유튜브 독립</h3>
+      <p>12.06(일) 09:00 전환 예약 완료. 보라·블랙·버건디 + 골드, 여백 많은 심플 배너.</p>
+      <div class="kv">
+        <span class="hi">D-7 시작</span>
+        <span>월·수·금 밤 8시</span>
+        <span>재회 위주</span>
+        <span>원포커스 3축</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="eyebrow">업로드 루틴</div><div class="hint">시작 후</div></div>
+      <ul class="tl">
+        <li><div class="t">월요일 20:00</div><div class="d">재회·연락운 편</div><div class="n">문제 자극 → 해결책 → 권위 증명</div></li>
+        <li><div class="t">수요일 20:00</div><div class="d">속마음 리딩 편</div><div class="n">유저가 든 카드 3장 썸네일 무드</div></li>
+        <li><div class="t">금요일 20:00</div><div class="d">주간 정리·질문 편</div><div class="n">주간 팩 쇼츠로 재활용</div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="eyebrow">일정</div><div class="hint">11.29 기준</div></div>
+      <div class="list">
+        <div class="row">
+          <div class="date">12.01<b>화</b></div>
+          <div class="body"><strong>09:00 녹색병원 접수 알림</strong><span>12.07 10:00 마감 알림도 함께 걸려 있음</span></div>
+          <div class="due hot">D-2</div>
+        </div>
+        <div class="row">
+          <div class="date">12.06<b>일</b></div>
+          <div class="body"><strong>유튜브 채널 활동 시작</strong><span>알림 자동 재개 예약</span></div>
+          <div class="due soon">D-7</div>
+        </div>
+        <div class="row">
+          <div class="date">12.09<b>~10</b></div>
+          <div class="body"><strong>주요 일정 (2일)</strong><span>12.08 20:00, 당일 07:00 알림</span></div>
+          <div class="due">D-10</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note"><span class="ni">🎬</span><span>다음 주 일요일부터 활동 시작. 그 전까지 배너 2종·안전 영역본은 그대로 쓰면 돼.</span></div>
+  </section>
+
+  <!-- ================= 메모·재무 ================= -->
+  <section class="panel" id="panel-memo" role="tabpanel" aria-label="메모와 재무">
+    <div class="hero">
+      <div class="eyebrow">Memo &amp; Money</div>
+      <h2>매달 <mark>25만 원</mark>,<br>3년 뒤가 목표</h2>
+      <p class="sub">ISA 15 + 연금저축 10. 월급 다음 날 자동이체, 계좌는 매일 보지 않기.</p>
+      <div class="chips">
+        <span class="chip g"><i></i>월 25만 적립</span>
+        <span class="chip a"><i></i>7% 가정 3년</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="eyebrow">적립 계획</div><div class="hint">월 기준</div></div>
+      <div class="two">
+        <div class="budget"><span>ISA</span><b>15만 원</b><em>3년 약 602만 · 수익 전액 비과세</em></div>
+        <div class="budget"><span>연금저축</span><b>10만 원</b><em>3년 약 402만 · 세액공제 약 59.4만</em></div>
+      </div>
+      <div class="pill-row" style="margin:11px 0 0">
+        <span class="mini b">월 25만 원</span>
+        <span class="mini">3년 원금 900만</span>
+        <span class="mini g">비상금 파킹 50만</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="eyebrow">감시 중</div><div class="hint">자동 확인</div></div>
+      <div class="list">
+        <div class="row">
+          <div class="date">월<b>09:15</b></div>
+          <div class="body"><strong>청년미래적금 3차 가입 공고</strong><span>매주 월요일 자동 확인 · 다음 확인 11.30</span></div>
+          <div class="due ok">감시 중</div>
+        </div>
+        <div class="row">
+          <div class="date">열람<b>대기</b></div>
+          <div class="body"><strong>《피클로 돈 벌기》</strong><span>읽고 나서 적용할 것 메모해 두기</span></div>
+          <div class="due">대기</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="eyebrow">메모</div><div class="hint">탭하면 체크</div></div>
+      <ul class="check">
+        <li><input type="checkbox" id="m1"><label class="ct" for="m1">월세 세액공제 서류 챙기기<small>임대차계약서 사본 · 확정일자 · 이체 내역</small></label></li>
+        <li><input type="checkbox" id="m2"><label class="ct" for="m2">자동이체일 월급 다음 날로 맞추기<small>ISA 15 / 연금 10</small></label></li>
+        <li><input type="checkbox" id="m3"><label class="ct" for="m3">연말정산 미리보기 한 번 돌리기<small>12월 급여 전에</small></label></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    Geonu Office · 바나나 본부<br>
+    스냅샷 2026.11.29 · 아침 브리핑 때 갱신
+  </footer>
+</div>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+
+  function show(name, opts){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'); });
+    panels.forEach(function(p){
+      var on = p.id === 'panel-' + name;
+      p.classList.toggle('active', on);
+      if (on){ p.classList.remove('fade'); void p.offsetWidth; p.classList.add('fade'); }
+    });
+    var active = document.querySelector('.tab[data-tab="' + name + '"]');
+    if (active && active.scrollIntoView){
+      try { active.scrollIntoView({behavior:'smooth', block:'nearest', inline:'nearest'}); } catch(e){}
+    }
+    if (!opts || opts.scroll !== false){
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    try { if (history.replaceState){ history.replaceState(null, '', '#' + name); } } catch(e){}
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ show(t.dataset.tab); });
+  });
+
+  document.querySelectorAll('.pin').forEach(function(p){
+    p.addEventListener('click', function(){ show(p.dataset.go); });
+  });
+
+  // checklist persistence (local only)
+  try {
+    document.querySelectorAll('.check input').forEach(function(cb){
+      var k = 'go-check-' + cb.id;
+      if (localStorage.getItem(k) === '1'){ cb.checked = true; }
+      cb.addEventListener('change', function(){
+        localStorage.setItem(k, cb.checked ? '1' : '0');
+      });
+    });
+  } catch(e){}
+
+  var initial = (location.hash || '').replace('#','');
+  if (initial && document.getElementById('panel-' + initial)){ show(initial, {scroll:false}); }
+})();
+</script>
+</body>
+</html>
